@@ -1,29 +1,23 @@
 package demo;
 
-import java.net.Socket;
 import java.time.Duration;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
+import java.util.logging.Level;
 
 import org.openqa.selenium.By;
-import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeDriverService;
 import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.logging.LogType;
 import org.openqa.selenium.logging.LoggingPreferences;
+import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.annotations.AfterTest;
 import org.testng.annotations.BeforeTest;
 import org.testng.annotations.Test;
-
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.List;
-import java.util.logging.Level;
-
-// import io.github.bonigarcia.wdm.WebDriverManager;
-
-import org.openqa.selenium.support.ui.ExpectedConditions;
 
 import demo.wrappers.Wrappers;
 
@@ -146,6 +140,10 @@ public class TestCases {
 
         obj.searchProduct(searchBox, "Coffee Mug");
         System.out.println("wait 4");
+        Thread.sleep(5000);
+
+        WebElement customerRatings = driver.findElement(By.xpath("//div[text()='4★ & above']/preceding-sibling::div"));
+        obj.clickOnElement(driver, customerRatings);
         Thread.sleep(5000);
 
         wait.until(ExpectedConditions.visibilityOfAllElementsLocatedBy(By.xpath("//div[@class = 'slAVV4']")));
